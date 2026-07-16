@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>إضافة محاضر | قيّم التمريض</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function(){
+    var saved = localStorage.getItem("theme");
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = saved || (prefersDark ? "dark" : "light");
+    if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/jazan-logo.png" alt="شعار جامعة جازان" class="brand-logo">
+      <span class="brand-text">
+        <strong>قيّم التمريض</strong>
+        <small>كلية التمريض · جامعة جازان</small>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html">الأقسام</a>
+      <a href="add-doctor.html" class="active">إضافة محاضر</a>
+      <a href="https://t.me/RN26JazUBot" target="_blank" rel="noopener">التواصل</a>
+      <a href="https://x.com/junur26" target="_blank" rel="noopener" class="nav-x">حسابنا على X</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <a href="index.html" class="back-link">→ رجوع للأقسام</a>
+      <h1>إضافة محاضر جديد</h1>
+      <p class="page-hero-sub">ساعد زملاءك بإضافة محاضر ما هو موجود في القائمة. تأكد من صحة الاسم والقسم قبل الإرسال.</p>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="container">
+      <form id="addDoctorForm" class="std-form">
+        <label class="field">
+          <span>اسم المحاضر / الدكتور</span>
+          <input type="text" id="docName" required placeholder="مثال: د. أحمد محمد العلي" maxlength="80">
+        </label>
+
+        <label class="field">
+          <span>القسم</span>
+          <select id="docDept" required>
+            <option value="" disabled selected>اختر القسم</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>المادة التي يدرّسها (اختياري)</span>
+          <input type="text" id="docCourse" placeholder="مثال: تمريض صحة الأم والوليد" maxlength="80">
+        </label>
+
+        <p class="form-note">تأكد إن المحاضر غير مضاف مسبقًا بنفس القسم قبل الإرسال، لتجنب التكرار.</p>
+        <button type="submit" class="btn btn-primary btn-block" id="submitDoctorBtn">إضافة المحاضر</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-links">
+      <a href="analytics.html">الإحصائيات</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="terms.html">سياسة الاستخدام</a>
+      <a href="https://x.com/junur26" target="_blank" rel="noopener">حسابنا على X</a>
+      <a href="https://t.me/RN26JazUBot" target="_blank" rel="noopener">تواصل معنا عبر تيليقرام</a>
+    </div>
+    <p class="footer-note">قيّم التمريض منصة طلابية مستقلة غير رسمية، وغير تابعة لجامعة جازان.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/add-doctor.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>

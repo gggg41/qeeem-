@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>سياسة الخصوصية | قيّم التمريض</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function(){
+    var saved = localStorage.getItem("theme");
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = saved || (prefersDark ? "dark" : "light");
+    if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/jazan-logo.png" alt="شعار جامعة جازان" class="brand-logo">
+      <span class="brand-text">
+        <strong>قيّم التمريض</strong>
+        <small>كلية التمريض · جامعة جازان</small>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html">الأقسام</a>
+      <a href="add-doctor.html">إضافة محاضر</a>
+      <a href="https://t.me/RN26JazUBot" target="_blank" rel="noopener">التواصل</a>
+      <a href="https://x.com/junur26" target="_blank" rel="noopener" class="nav-x">حسابنا على X</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <a href="index.html" class="back-link">→ رجوع للأقسام</a>
+      <h1>سياسة الخصوصية</h1>
+    </div>
+  </section>
+
+  <section class="text-page">
+    <div class="container prose">
+      <p>نحن في "قيّم التمريض" نحترم خصوصيتك. هذه الصفحة توضح كيف نتعامل مع بياناتك.</p>
+
+      <h2>التقييمات مجهولة الهوية</h2>
+      <p>لا نطلب اسمك أو بريدك الإلكتروني أو رقمك الجامعي عند إضافة تقييم. التقييمات تُنشر دون ربطها بهويتك الشخصية.</p>
+
+      <h2>البيانات التقنية</h2>
+      <p>قد نجمع بيانات تقنية محدودة (مثل الوقت والتاريخ) لأغراض منع إساءة الاستخدام والتلاعب بالتقييمات، دون تخزين معلومات تعريفية شخصية.</p>
+
+      <h2>مصدر البيانات</h2>
+      <p>جميع المحاضرين والتقييمات المعروضة في الموقع مضافة من قبل الطلاب أنفسهم. الموقع لا يتحقق رسميًا من صحة كل معلومة، ويعتمد على مسؤولية المستخدمين.</p>
+
+      <h2>عدم التبعية الرسمية</h2>
+      <p>هذا الموقع مبادرة طلابية مستقلة وغير رسمية، وغير تابع لجامعة جازان أو كلية التمريض بأي شكل.</p>
+
+      <h2>تواصل معنا</h2>
+      <p>لأي استفسار أو طلب حذف محتوى، تواصل معنا عبر <a href="https://t.me/RN26JazUBot" target="_blank" rel="noopener">بوت التليقرام</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-links">
+      <a href="analytics.html">الإحصائيات</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="terms.html">سياسة الاستخدام</a>
+      <a href="https://x.com/junur26" target="_blank" rel="noopener">حسابنا على X</a>
+      <a href="https://t.me/RN26JazUBot" target="_blank" rel="noopener">تواصل معنا عبر تيليقرام</a>
+    </div>
+    <p class="footer-note">قيّم التمريض منصة طلابية مستقلة غير رسمية، وغير تابعة لجامعة جازان.</p>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+</body>
+</html>

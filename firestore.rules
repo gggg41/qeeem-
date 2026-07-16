@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // المحاضرون: يمكن للجميع القراءة والإضافة، لا يمكن الحذف أو التعديل الحر
+    match /doctors/{doctorId} {
+      allow read: if true;
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() < 100
+                    && request.resource.data.deptId is string
+                    && request.resource.data.ratingSum == 0
+                    && request.resource.data.ratingCount == 0;
+      // السماح فقط بتحديث حقلي التقييم (عبر increment) من صفحة المحاضر
+      allow update: if request.resource.data.diff(resource.data).affectedKeys()
+                      .hasOnly(['ratingSum', 'ratingCount', 'catSums', 'catCounts']);
+      allow delete: if false;
+    }
+
+    // التقييمات: يمكن للجميع القراءة والإضافة، لا تعديل ولا حذف
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.resource.data.stars is int
+                    && request.resource.data.stars >= 1
+                    && request.resource.data.stars <= 5
+                    && request.resource.data.doctorId is string
+                    && (!('comment' in request.resource.data) || request.resource.data.comment.size() < 500)
+                    && (!('categories' in request.resource.data) || isValidCategories(request.resource.data.categories));
+      allow update, delete: if false;
+    }
+  }
+
+  function isValidCategories(cats) {
+    return cats.keys().hasOnly(['clarity', 'fairness', 'interaction', 'organization', 'availability', 'practical'])
+      && cats.values().hasOnly([1,2,3,4,5]);
+  }
+}
